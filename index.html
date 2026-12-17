@@ -3,11 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emta</title>
-<meta http-equiv="refresh" content="0; url=/Waqt/">
-<link rel="canonical" href="https://zalabyadev.github.io/Waqt/">
-<script>location.replace('/Waqt/' + location.search + location.hash);</script>
-<style>body{margin:0;background:#FAF8F3;color:#2B2B26;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:16px}a{color:#5C7A5C}</style>
+<title>Emta · plan your day around prayer</title>
+<meta name="description" content="Emta is a free day planner that splits your day into blocks between the five prayers. No account needed, nothing to install.">
+<link rel="canonical" href="https://zalabyadev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Emta · plan your day around prayer">
+<meta property="og:description" content="A calm day planner that builds your day around salah, not the other way round. Free, no account needed.">
+<meta property="og:url" content="https://zalabyadev.github.io/">
+<meta property="og:image" content="https://zalabyadev.github.io/img/today.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="/Waqt/icon-192.png">
+<link rel="apple-touch-icon" href="/Waqt/icon-192.png">
+<script>
+  // Old links like zalabyadev.github.io/?x or /#y used to open the app directly; keep them working.
+  if (location.search || location.hash.length > 1) location.replace('/Waqt/' + location.search + location.hash);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#FAF8F3; --surface:#FFFFFF; --ink:#2B2B26; --soft:#6B6A62; --sage:#5C7A5C; --sage-ink:#FFFFFF; --line:#E4DED0; --sand:#F2EDE2; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#171713; --surface:#201F1A; --ink:#ECE9E0; --soft:#A8A598; --sage:#8FB08F; --sage-ink:#171713; --line:#33322B; --sand:#24231D; } }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:1000px; margin:0 auto; padding:0 20px; }
+  header{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:Lora, Georgia, serif; font-size:22px; color:var(--sage); text-decoration:none; }
+  .brand img{ width:32px; height:32px; border-radius:8px; }
+  .btn{ display:inline-block; background:var(--sage); color:var(--sage-ink); text-decoration:none; font-weight:500; font-size:15px; border:0; border-radius:12px; padding:13px 22px; cursor:pointer; font-family:inherit; }
+  .btn:hover{ filter:brightness(1.06); }
+  .btn-ghost{ background:transparent; color:var(--sage); border:1px solid var(--line); }
+  .btn-sm{ padding:8px 14px; font-size:14px; border-radius:10px; }
+  .hero{ display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:28px 0 56px; }
+  h1{ font-family:Lora, Georgia, serif; font-weight:500; font-size:44px; line-height:1.15; margin:0 0 16px; letter-spacing:-.01em; }
+  .lead{ font-size:18px; color:var(--soft); margin:0 0 28px; max-width:30em; }
+  .ctas{ display:flex; gap:12px; flex-wrap:wrap; }
+  .note{ font-size:13px; color:var(--soft); margin-top:14px; }
+  .phone{ justify-self:center; width:100%; max-width:300px; border-radius:28px; border:1px solid var(--line); box-shadow:0 20px 50px rgba(40,40,30,.12); overflow:hidden; background:var(--surface); }
+  .phone img{ display:block; width:100%; height:auto; }
+  section{ padding:48px 0; border-top:1px solid var(--line); }
+  h2{ font-family:Lora, Georgia, serif; font-weight:500; font-size:28px; margin:0 0 8px; }
+  .sub{ color:var(--soft); margin:0 0 28px; }
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .card h3{ font-size:16px; font-weight:600; margin:0 0 6px; }
+  .card p{ margin:0; font-size:14.5px; color:var(--soft); }
+  .split{ display:grid; grid-template-columns:.8fr 1.2fr; gap:40px; align-items:center; }
+  .verse{ text-align:center; padding:56px 0; }
+  .verse .ar{ font-size:30px; margin-bottom:10px; direction:rtl; }
+  .verse .en{ font-family:Lora, Georgia, serif; font-style:italic; font-size:21px; margin:0 auto 6px; max-width:26em; }
+  .verse .ref{ font-size:13px; color:var(--soft); }
+  .beta{ background:var(--sand); border:1px solid var(--line); border-radius:20px; padding:28px; }
+  .beta ol{ margin:0 0 18px; padding-left:20px; color:var(--soft); font-size:14.5px; }
+  form{ display:flex; gap:10px; flex-wrap:wrap; }
+  input[type=email]{ flex:1 1 240px; padding:13px 14px; border:1px solid var(--line); border-radius:12px; font:inherit; font-size:15px; background:var(--surface); color:var(--ink); }
+  .status{ min-height:1.4em; font-size:14px; margin-top:10px; color:var(--soft); }
+  .status.ok{ color:var(--sage); font-weight:500; }
+  footer{ padding:32px 0 48px; border-top:1px solid var(--line); font-size:13.5px; color:var(--soft); display:flex; gap:18px; flex-wrap:wrap; }
+  footer a{ color:var(--soft); }
+  @media (max-width:760px){
+    h1{ font-size:34px; }
+    .hero, .split{ grid-template-columns:1fr; gap:32px; }
+    .hero{ padding-top:12px; }
+    .grid{ grid-template-columns:1fr; }
+    .split .phone{ order:2; }
+    header .btn-sm{ display:none; }
+  }
+</style>
 </head>
-<body><p>Opening Emta… If nothing happens, <a href="/Waqt/">tap here</a>.</p></body>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><img src="/Waqt/icon-192.png" alt="">Emta</a>
+    <a class="btn btn-ghost btn-sm" href="/Waqt/">Open Emta</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Plan your day around your prayers.</h1>
+      <p class="lead">Emta splits your day into blocks between Fajr, Dhuhr, Asr, Maghrib and Isha. Put each task in the block it belongs to, and your day takes shape around salah instead of the other way round.</p>
+      <div class="ctas">
+        <a class="btn" href="/Waqt/">Start planning, it’s free</a>
+        <a class="btn btn-ghost" href="#beta">Get the Android app</a>
+      </div>
+      <div class="note">Works in your browser. No account, no ads.</div>
+    </div>
+    <div class="phone"><img src="img/today.jpg" width="618" height="1252" alt="Emta's Today screen: tasks grouped under Fajr, Dhuhr and Asr, with prayer times on the right"></div>
+  </div>
+
+  <section>
+    <h2>Simple on purpose</h2>
+    <p class="sub">Everything you need to plan a day, and nothing you don’t.</p>
+    <div class="grid">
+      <div class="card"><h3>Blocks between prayers</h3><p>Prayer times are worked out for your location. Each prayer starts a new block, so you always know how much time you really have.</p></div>
+      <div class="card"><h3>Matches your masjid</h3><p>Pick your calculation method, or add your mosque’s timetable so the times line up with your local jama’ah.</p></div>
+      <div class="card"><h3>Reminders about your plan</h3><p>In the Android app: “After Asr: Assignment, Gym”, a nudge when a task starts, and one after Isha if tomorrow is still empty.</p></div>
+      <div class="card"><h3>A to-do list too</h3><p>For things that aren’t tied to a day or time. Fold sections away with dividers.</p></div>
+      <div class="card"><h3>Private by default</h3><p>Without an account, your plans never leave your phone. Sign in only if you want sync between devices.</p></div>
+      <div class="card"><h3>Built for real schedules</h3><p>Students, full-time work, shifts. Repeat things like lectures or the gym so you set them up once.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div class="phone"><img src="img/progress.jpg" width="618" height="1252" alt="Emta's Progress screen showing tasks done this week compared with last week" loading="lazy"></div>
+      <div>
+        <h2>See the small wins add up</h2>
+        <p class="sub" style="margin-bottom:12px;">Every task you tick fills a box. Compare this week with last week, keep a streak going, and level up over time.</p>
+        <p class="sub">Your prayer log is yours alone and never counts for or against your progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="verse">
+    <div class="ar" lang="ar">وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ</div>
+    <p class="en">“And that there is not for man except that [good] for which he strives.”</p>
+    <div class="ref">Surah An-Najm 53:39 · Sahih International</div>
+  </section>
+
+  <section id="beta">
+    <div class="beta">
+      <h2>Help test the Android app</h2>
+      <p class="sub" style="margin-bottom:14px;">Emta is coming to Google Play. Before it can go live, Google needs a group of people to try it for two weeks. If you have an Android phone, you can help, insha’Allah.</p>
+      <ol>
+        <li>Leave the email of the Google account you use on your phone.</li>
+        <li>You’ll get an email with a link to install Emta from Google Play.</li>
+        <li>Keep it installed for 14 days and open it now and then. Feedback is welcome but not required.</li>
+      </ol>
+      <form id="beta-form">
+        <input type="email" id="beta-email" required maxlength="200" placeholder="you@gmail.com" aria-label="Your Google account email" autocomplete="email">
+        <button class="btn" type="submit" id="beta-send">Join the beta</button>
+      </form>
+      <div class="status" id="beta-status" role="status"></div>
+      <div class="note">We use this email only to add you as a tester and to contact you about the beta. See the <a href="/Waqt/privacy.html" style="color:inherit;">privacy policy</a>.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Emta, made in the UK</span>
+    <a href="/Waqt/">Open the app</a>
+    <a href="/Waqt/privacy.html">Privacy</a>
+    <a href="mailto:emtaplanner@gmail.com">emtaplanner@gmail.com</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Sign-ups go into the same feedback table the app uses for "Send feedback".
+  var SB_URL = 'https://klofhwqotycgjkrquxiz.supabase.co';
+  var SB_KEY = 'sb_publishable_mkwwaqz1excRDVZHnb4NCQ_T0Fg7r-J';
+  var form = document.getElementById('beta-form'), email = document.getElementById('beta-email'),
+      send = document.getElementById('beta-send'), status = document.getElementById('beta-status');
+  if (localStorage.getItem('emtaBetaJoined')) { status.textContent = 'You’re on the list. JazakAllahu khayran!'; status.className = 'status ok'; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { status.textContent = 'Please check the email address.'; status.className = 'status'; return; }
+    send.disabled = true; status.textContent = 'Sending…'; status.className = 'status';
+    fetch(SB_URL + '/rest/v1/feedback', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ kind: 'feedback', message: 'Android beta sign-up', contact: v, app_version: 'landing', platform: 'web' })
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      localStorage.setItem('emtaBetaJoined', '1');
+      form.style.display = 'none';
+      status.textContent = 'You’re on the list. We’ll email you the install link soon. JazakAllahu khayran!';
+      status.className = 'status ok';
+    }).catch(function(){
+      send.disabled = false;
+      status.innerHTML = 'That didn’t go through. You can also email <a href="mailto:emtaplanner@gmail.com?subject=Emta%20Android%20beta">emtaplanner@gmail.com</a> to join.';
+    });
+  });
+})();
+</script>
+</body>
 </html>
