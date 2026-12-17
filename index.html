@@ -57,6 +57,7 @@
   .pair > div{ flex:0 1 260px; }
   .pair .phone{ max-width:260px; margin:0; border-color:#33322B; box-shadow:0 24px 60px rgba(0,0,0,.45); }
   .tag{ display:block; text-align:center; font-size:13px; color:#A8A598; margin-top:10px; }
+  .split.rev{ grid-template-columns:1.2fr .8fr; }
   .verse{ text-align:center; padding:56px 0; }
   .verse .ar{ font-size:30px; margin-bottom:10px; direction:rtl; }
   .verse .en{ font-family:Lora, Georgia, serif; font-style:italic; font-size:21px; margin:0 auto 6px; max-width:26em; }
@@ -75,6 +76,7 @@
     .hero{ padding-top:12px; }
     .grid{ grid-template-columns:1fr; }
     .split .phone{ order:2; }
+    .split.rev{ grid-template-columns:1fr; }
     .pair{ gap:12px; }
     header .btn-sm{ display:none; }
   }
@@ -110,6 +112,17 @@
       <div class="card"><h3>A to-do list too</h3><p>For things that aren’t tied to a day or time. Fold sections away with dividers.</p></div>
       <div class="card"><h3>Private by default</h3><p>Without an account, your plans never leave your phone. Sign in only if you want sync between devices.</p></div>
       <div class="card"><h3>Built for real schedules</h3><p>Students, full-time work, shifts. Repeat things like lectures or the gym so you set them up once.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split rev">
+      <div>
+        <h2>A to-do list for everything else</h2>
+        <p class="sub" style="margin-bottom:12px;">Not everything belongs to a time of day. Jot it down in a running list, tick it off when it’s done, and drag things into the order that makes sense to you.</p>
+        <p class="sub">Add dividers like “This week” or “Someday” to group things. Fold a section away, or tap ☾ to set it aside so it stops nagging you for now.</p>
+      </div>
+      <div class="phone"><img src="img/todo.jpg" width="618" height="1252" alt="Emta's To-Do list with a few open tasks, two ticked off, and sections called This week and Someday" loading="lazy"></div>
     </div>
   </section>
 
