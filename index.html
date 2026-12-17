@@ -26,7 +26,7 @@
   :root{ --bg:#FAF8F3; --surface:#FFFFFF; --ink:#2B2B26; --soft:#6B6A62; --sage:#5C7A5C; --sage-ink:#FFFFFF; --line:#E4DED0; --sand:#F2EDE2; }
   @media (prefers-color-scheme: dark){ :root{ --bg:#171713; --surface:#201F1A; --ink:#ECE9E0; --soft:#A8A598; --sage:#8FB08F; --sage-ink:#171713; --line:#33322B; --sand:#24231D; } }
   *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  body{ overflow-x:clip; margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
   .wrap{ max-width:1000px; margin:0 auto; padding:0 20px; }
   header{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
   .brand{ display:flex; align-items:center; gap:10px; font-family:Lora, Georgia, serif; font-size:22px; color:var(--sage); text-decoration:none; }
@@ -50,6 +50,13 @@
   .card h3{ font-size:16px; font-weight:600; margin:0 0 6px; }
   .card p{ margin:0; font-size:14.5px; color:var(--soft); }
   .split{ display:grid; grid-template-columns:.8fr 1.2fr; gap:40px; align-items:center; }
+  .night{ background:#171713; color:#ECE9E0; border-top:0; margin-inline:calc(50% - 50vw); padding:64px calc(50vw - 50%); }
+  .night .sub{ color:#A8A598; }
+  .night h2{ color:#ECE9E0; }
+  .pair{ display:flex; justify-content:center; gap:24px; align-items:flex-start; }
+  .pair > div{ flex:0 1 260px; }
+  .pair .phone{ max-width:260px; margin:0; border-color:#33322B; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+  .tag{ display:block; text-align:center; font-size:13px; color:#A8A598; margin-top:10px; }
   .verse{ text-align:center; padding:56px 0; }
   .verse .ar{ font-size:30px; margin-bottom:10px; direction:rtl; }
   .verse .en{ font-family:Lora, Georgia, serif; font-style:italic; font-size:21px; margin:0 auto 6px; max-width:26em; }
@@ -68,6 +75,7 @@
     .hero{ padding-top:12px; }
     .grid{ grid-template-columns:1fr; }
     .split .phone{ order:2; }
+    .pair{ gap:12px; }
     header .btn-sm{ display:none; }
   }
 </style>
@@ -102,6 +110,20 @@
       <div class="card"><h3>A to-do list too</h3><p>For things that aren’t tied to a day or time. Fold sections away with dividers.</p></div>
       <div class="card"><h3>Private by default</h3><p>Without an account, your plans never leave your phone. Sign in only if you want sync between devices.</p></div>
       <div class="card"><h3>Built for real schedules</h3><p>Students, full-time work, shifts. Repeat things like lectures or the gym so you set them up once.</p></div>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="split">
+      <div>
+        <h2>Easy on the eyes before Fajr</h2>
+        <p class="sub" style="margin-bottom:12px;">Planning your day after Isha, or checking it in the dark before Fajr? Switch on dark mode in Settings and Emta goes soft and dim, with the same calm layout.</p>
+        <p class="sub">One tap to switch back whenever you like.</p>
+      </div>
+      <div class="pair">
+        <div><div class="phone"><img src="img/today.jpg" width="618" height="1252" alt="Emta's Today screen in light mode" loading="lazy"></div><span class="tag">Light</span></div>
+        <div><div class="phone"><img src="img/today-dark.jpg" width="618" height="1252" alt="Emta's Today screen in dark mode, with soft text on a near-black background" loading="lazy"></div><span class="tag">Dark</span></div>
+      </div>
     </div>
   </section>
 
